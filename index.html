@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>هدية للولو</title>
-<meta name="claude:search" content="A playful romantic gift page in Arabic. A wrapped present wiggles on a glowing blush background; tap it three times to burst it open, scratch a gold foil card to reveal a handwritten message, then answer with a button that runs away from no. Yes leads to a little game of feeding tomatoes to a hungry cartoon face, ending in a love coupon and tomato confetti. Like a digital greeting card, surprise box or scratch card.">
+<meta name="claude:search" content="A playful romantic gift page in Arabic. A wrapped present wiggles on a glowing blush background; tap it three times to burst it open, scratch a gold foil card to reveal a handwritten message. The message is the last thing on the page. Like a digital greeting card, surprise box or scratch card.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Lalezar&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
@@ -155,50 +155,11 @@ h2{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;font-size:clamp(26px,6
     <div class="card pop">
       <p class="to">إلى أحلى لولو بالدنيا،</p>
       <div class="scratch" id="scratch">
-        <h1 class="msg">لو سمحتي لولو تطعميني بندورة</h1>
+        <h1 class="msg">لو سمحتي لولو تطعميني بندوره</h1>
         <canvas id="foil" aria-label="اكشطي لتظهر الرسالة"></canvas>
-      </div>
-      <p class="sign">من قلبي ♡</p>
-      <div class="btns hide" id="btns">
-        <button class="btn yes" id="yes">أكيد يا عمري</button>
-        <button class="btn no" id="no">لا</button>
       </div>
       <p class="mini" id="mini">اكشطي الذهب بإصبعك</p>
     </div>
-  </div>
-</section>
-
-<!-- 3. feeding game -->
-<section class="scene" id="s3">
-  <div class="inner">
-    <div class="bubble" id="say">أنا جوعان... طعميني</div>
-    <svg class="face" id="face" viewBox="0 0 200 200" aria-hidden="true">
-      <ellipse cx="100" cy="190" rx="62" ry="8" fill="#000" opacity=".12"/>
-      <circle cx="100" cy="102" r="82" fill="#ffd7b8"/>
-      <path d="M30 80 C40 20 160 20 170 80 C150 50 120 44 100 52 C80 44 50 50 30 80Z" fill="#4a2a22"/>
-      <circle cx="100" cy="102" r="82" fill="none" stroke="#f0b894" stroke-width="4"/>
-      <g class="eye"><circle cx="70" cy="100" r="9" fill="#3a1a1a"/><circle cx="130" cy="100" r="9" fill="#3a1a1a"/><circle cx="73" cy="97" r="3" fill="#fff"/><circle cx="133" cy="97" r="3" fill="#fff"/></g>
-      <path class="happy" d="M60 102 Q70 90 80 102 M120 102 Q130 90 140 102" stroke="#3a1a1a" stroke-width="5" fill="none" stroke-linecap="round"/>
-      <ellipse cx="52" cy="124" rx="13" ry="7" fill="#ff8a98" opacity=".7"/><ellipse cx="148" cy="124" rx="13" ry="7" fill="#ff8a98" opacity=".7"/>
-      <g class="mouth"><ellipse cx="100" cy="142" rx="16" ry="10" fill="#7a1a24"/><ellipse cx="100" cy="147" rx="9" ry="4" fill="#ff7a8a"/></g>
-    </svg>
-    <div class="meter" aria-hidden="true"><i id="bar"></i></div>
-    <div class="basket" id="basket" aria-label="سلة البندورة"></div>
-    <p class="sub" style="margin:0">دقّي على البندورة لتطعميه</p>
-  </div>
-</section>
-
-<!-- 4. coupon -->
-<section class="scene" id="s4">
-  <div class="inner">
-    <h2 class="pop">شبعت... بس من حبك لأ</h2>
-    <div class="coupon pop">
-      <h3>قسيمة حب</h3>
-      <small>صالحة مدى الحياة، فقط لـ لولو</small>
-      <p class="big">حضن كبير + صحن سلطة من إيدي</p>
-      <small>بتنصرف بأي وقت، بدون شروط</small>
-    </div>
-    <button class="btn again" id="again">نعيدها من الأول؟</button>
   </div>
 </section>
 
@@ -246,7 +207,7 @@ h2{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;font-size:clamp(26px,6
       cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);p.k==='t'?tom(p.s):p.k==='h'?(cx.translate(0,-p.s/2),heart(p.s,p.c)):star(p.s);cx.restore()}
     raf=parts.length?requestAnimationFrame(tick):0}
 
-  function go(n){document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id==='s'+n));if(n===2)setTimeout(initFoil,80);if(n===3)fillBasket()}
+  function go(n){document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id==='s'+n));if(n===2)setTimeout(initFoil,80)}
 
   // 1. gift: three taps
   const gift=$('gift'),s1=$('s1'),dots=[...$('dots').children];let taps=0;
@@ -276,45 +237,12 @@ h2{font-family:Lalezar,Tajawal,sans-serif;font-weight:400;font-size:clamp(26px,6
     if(clear/tot>.5)reveal()}
   function reveal(){if(done)return;done=true;foil.style.opacity=0;foil.style.pointerEvents='none';chime();
     const r=$('scratch').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,50);
-    $('btns').classList.remove('hide');$('mini').textContent=''}
+    $('mini').textContent=''}
   foil.addEventListener('pointerdown',e=>{if(!ready)return;down=true;last=null;foil.setPointerCapture(e.pointerId);scratchTo(pt(e));tone(900+Math.random()*300,.05,'square',.03)});
   foil.addEventListener('pointermove',e=>{if(down&&!done)scratchTo(pt(e))});
   addEventListener('pointerup',()=>{down=false;last=null});
   foil.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')reveal()});foil.tabIndex=0;
 
-  // the shy "no" button
-  const no=$('no'),yes=$('yes'),lines=['متأكدة؟','فكري مرة كمان','البندورة زعلت','حرام عليكي','ما في مجال'];let tries=0;
-  function flee(e){e.preventDefault();tries++;tone(200,.15,'sawtooth',.05);
-    const dx=(Math.random()-.5)*Math.min(innerWidth*.6,300),dy=(Math.random()-.5)*120;
-    no.style.transform=`translate(${dx}px,${dy}px) scale(${Math.max(.45,1-tries*.1)})`;no.textContent=lines[(tries-1)%lines.length];
-    yes.style.transform=`scale(${Math.min(1.4,1+tries*.08)})`;
-    $('mini').textContent=tries>2?'الجواب الصح هو الزر الأحمر':''}
-  no.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')flee(e)});
-  no.addEventListener('click',flee);
-  yes.addEventListener('click',()=>{chime();const r=yes.getBoundingClientRect();burst(r.left+r.width/2,r.top,60);setTimeout(()=>go(3),900)});
-
-  // 3. feeding game
-  const say=$('say'),face=$('face'),bar=$('bar'),N=5;let fed=0,busy=false;
-  const talk=['ممممم','كمان وحدة!','أطيب بندورة بحياتي','لأنها من إيدك','آخر وحدة...'];
-  function fillBasket(){fed=0;bar.style.width='0';face.classList.remove('full');say.textContent='أنا جوعان... طعميني';
-    $('basket').innerHTML=Array.from({length:N},(_,i)=>`<button class="tbtn" aria-label="بندورة ${i+1}">${TOM}</button>`).join('')}
-  $('basket').addEventListener('click',e=>{
-    const b=e.target.closest('.tbtn');if(!b||busy)return;busy=true;
-    const a=b.getBoundingClientRect(),m=face.querySelector('.mouth').getBoundingClientRect();
-    const fly=document.createElement('div');fly.className='fly';fly.innerHTML=TOM;fly.style.left=a.left+'px';fly.style.top=a.top+'px';
-    document.body.appendChild(fly);b.style.visibility='hidden';face.classList.add('open');tone(500,.2,'triangle');
-    const dx=m.left+m.width/2-a.left-28,dy=m.top+m.height/2-a.top-28;
-    const anim=fly.animate([{transform:'translate(0,0) rotate(0) scale(1)'},{transform:`translate(${dx/2}px,${dy-90}px) rotate(200deg) scale(1.1)`,offset:.5},{transform:`translate(${dx}px,${dy}px) rotate(400deg) scale(.3)`}],{duration:reduce?10:700,easing:'ease-in-out'});
-    anim.onfinish=()=>{fly.remove();face.classList.remove('open');face.classList.remove('chew');void face.offsetWidth;face.classList.add('chew');
-      tone(180,.08,'square',.06);tone(160,.08,'square',.06,.18);
-      say.textContent=talk[fed];fed++;bar.style.width=fed/N*100+'%';busy=false;
-      const f=face.getBoundingClientRect();burst(f.left+f.width/2,f.top+f.height*.4,12);
-      if(fed===N){face.classList.add('full');say.textContent='شبعان وسعيد';chime();setTimeout(()=>{go(4);burst(0,0,140,true);setTimeout(chime,300)},1400)}};
-  });
-
-  $('again').addEventListener('click',()=>{taps=0;done=false;tries=0;s1.classList.remove('opened','t1','t2','t3');dots.forEach(d=>d.classList.remove('on'));
-    $('giftSub').textContent='دقّي على الهدية ٣ مرات لتفتحيها';$('btns').classList.add('hide');$('mini').textContent='اكشطي الذهب بإصبعك';
-    no.style.transform='';no.textContent='لا';yes.style.transform='';foil.style.opacity=1;foil.style.pointerEvents='';go(1)});
 }
 </script>
 </body>
